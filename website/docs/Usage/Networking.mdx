@@ -25,8 +25,9 @@ values to use for default gateway and DNS.
 
 By default, the clients use UDP/TCP 30303 (execution layer) and UDP 9000 / UDP 9001 (consensus layer) as their P2P, "Peer to Peer", ports. These should be "open to Internet".
 If you're on a home network, set up [port forwarding](https://portforward.com/) on your router for these. If you are behind CGNAT from your ISP, this will not work. To verify,
-look at the WAN IP of your router and at https://www.whatismyip.com/. If they match, you are not behind CGNAT. If they don't, you are. Use IPV6 dual-stack and/or ask your ISP
-for a static (fully public) IPv4 address to resolve this.
+look at the WAN IP of your router and at https://www.whatismyip.com/. If they match, you are not behind CGNAT. If the router's WAN IP is between 100.64.0.0 and 100.127.255.255,
+you are. If it is another private address (192.168.x.x, 10.x.x.x, 172.16-31.x.x), a second router or modem may be in front of yours: forward the ports on it too, or put it in bridge mode.
+For CGNAT, use IPV6 dual-stack and/or ask your ISP for a static (fully public) IPv4 address to resolve this.
 
 ### Automatic public IP detection
 
@@ -39,6 +40,9 @@ same address and port, and the client can detect its external IPv4 . This is "en
 
 If your router instead picks a fresh external port for every destination it talks to, each peer reports a different port.
 The public IPv4 address may not be detected by the client, if the client looks for peers that report the same IP and port for its discv5.
+
+To see which kind of mapping your router does, you can run a browser STUN test from a machine on the same network, such as [this NAT type test](https://whatismyiper.com/nat-type-test).
+It asks two STUN servers and compares the external ports they saw: the same port for both means endpoint-independent mapping. The browser uses its own UDP socket, so treat the result as a check of the router, not of the client.
 
 `./ethd port-check` can help you troubleshoot. It prints the discovered IPv4 and IPv6 addresses, will show you whether incoming peering works,
 and will attempt to detect your CGNAT status.
