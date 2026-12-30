@@ -48,7 +48,7 @@ optionally a reverse proxy for https:// access to reporting.
 - If you are going to run a validator client only, without a consensus client, set `CL_NODE` to the URL of your
 Ethereum PoS beacon, and choose one of the `CLIENT-vc-only.yml` entries in `COMPOSE_FILE`.
 - If you are going to send statistics to https://beaconcha.in, set `BEACON_STATS_API` to your API key
-- If you want to sync the consensus client quickly, set `RAPID_SYNC_URL` to a checkpoint provider such as checkpointz
+- If you want to sync the consensus client quickly, set `CHECKPOINT_SYNC_URL` to a checkpoint provider such as checkpointz
 - Adjust ports if you are going to need custom ports instead of the defaults. These are the ports
 exposed to the host, and for the P2P ports to the Internet via your firewall/router.
 
@@ -97,8 +97,6 @@ Optionally, choose a reporting package:
 - `grafana-shared.yml` - to map the local Grafana port (default: 3000) to the host. This is not encrypted and should
 not be exposed to the Internet. Used *in addition* to `grafana.yml`, not instead. Using encryption instead via
 `traefik-*.yml` is recommended.
-- `prysm-web-shared.yml` - to map the Prysm web port (default: 3500) to the host. This is not encrypted and should
-not be exposed to the Internet. Using encryption instead via `traefik-*.yml` is recommended.
 
 You can add yml files to `CUSTOM_FILES` if they wouldn't be ever added by `./ethd config`:
 - `siren.yml` - Lighthouse's Siren UI
@@ -112,7 +110,7 @@ Optionally, make the staking-deposit-cli available:
 - `deposit-cli.yml` - Used to generate mnemonics and signing keys. Consider running key generation offline, instead,
 and copying the generated `keystore-m` files into this tool.
 
-Optionally, add encryption to the Grafana and/or Prysm Web pages:
+Optionally, add encryption to the Grafana pages:
 
 - `traefik-cf.yml` - use encrypting secure web proxy and use CloudFlare for DNS management
 - `traefik-aws.yml` - use encrypting secure web proxy and use AWS Route53 for DNS management
