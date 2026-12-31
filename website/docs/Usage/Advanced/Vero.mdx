@@ -15,7 +15,7 @@ the chain. This happened in 2025 on Holesky testnet, for example, with Geth, Net
 To protect against this, you'd run the Vero validator client, and multiple CL/EL pairs, then require an N of M consensus
 between all of them.
 
-I will document this with a 2 of 3 setup here. You should [simulate](https://supermajority.info/simulator) your risk
+I will document this with a 2 of 3 setup here. You should assess your risk
 and adjust this design to the reality of the chain at a given point in time.
 
 High-level, there will be four (4) Eth Docker stacks, potentially all on the same machine, and communicating with each other.
@@ -23,7 +23,7 @@ High-level, there will be four (4) Eth Docker stacks, potentially all on the sam
 ## Client choice
 
 Any combination that protects you against a correlated bug of three (3) clients is good already. If you can get to where
-a correlated bug of four (4) clients is survivable, even better. Use the [simulator](https://supermajority.info/simulator).
+a correlated bug of four (4) clients is survivable, even better.
 
 For this example, I will use Teku/Besu, Nimbus/Reth and Lodestar/Erigon, with a Attestation Consensus Threshold of 2. 
 
@@ -77,7 +77,6 @@ MEV_NODE=http://<<paircode>-mev:18550
 CL_P2P_PORT=<adjusted-port>
 CL_QUIC_PORT=<adjusted-port>
 EL_P2P_PORT=<adjusted-port>
-EL_P2P_PORT_2=<adjusted-port>
 CL_IPV6_P2P_PORT=<adjusted-port>
 ```
 

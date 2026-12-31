@@ -53,13 +53,13 @@ add `:proxy` or `:noproxy` to each CNAME entry to override the default in `CF_PR
 You need CNAMEs or A records for the services you make available. A and if applicable AAAA records will be automatically
 created for `DDNS_HOST`. Assuming default names in `.env`, set the CNAMEs for only the services you use:
 
-- `CNAME_LIST=grafana:proxy,prysm:proxy` to have CNAMEs created for Grafana and Prysm
-- For this to work with traefik, `GRAFANA_HOST` and `PRYSM_HOST` have to match
+- `CNAME_LIST=grafana:proxy` to have a CNAME created for Grafana
+- For this to work with traefik, `GRAFANA_HOST` has to match
 - For Grafana, no additional `grafana-traefik.yml` is required - the assumption is that if you created a CNAME,
 you mean for it to be reachable. This is not true for other services: See `ls *-traefik.yml` for files that
 enable traefik access to the EL, CL, &c
 
-If you are using CloudFlare to proxy Grafana / Prysm web, you'll also want to set these:
+If you are using CloudFlare to proxy Grafana, you'll also want to set these:
 
 - SSL/TLS, Overview: "Full" or "Full (strict)" encryption mode
 - SSL/TLS, Edge Certificates: Always use HTTPS on, Minimum TLS version to 1.2, Opportunistic Encryption on, TLS 1.3 on,
@@ -97,8 +97,8 @@ With that, in the `.env` file:
 You need CNAMEs or A records for the services you make available. A and if applicable AAAA records will be automatically
 created for `DDNS_HOST`. Assuming default names in `.env`, set the CNAMEs for only the services you use:
 
-- `CNAME_LIST=grafana,prysm` to have CNAMEs created for Grafana and Prysm
-- For this to work with traefik, `GRAFANA_HOST` and `PRYSM_HOST` have to match
+- `CNAME_LIST=grafana` to have a CNAME created for Grafana
+- For this to work with traefik, `GRAFANA_HOST` has to match
 - For Grafana, no additional `grafana-traefik.yml` is required - the assumption is that if you created a CNAME,
 you mean for it to be reachable. This is not true for other services: See `ls *-traefik.yml` for files that
 enable traefik access to the EL, CL, &c
