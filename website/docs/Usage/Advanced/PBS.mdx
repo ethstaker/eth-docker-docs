@@ -49,6 +49,5 @@ block pays more. `always` means "always build remote". The in-protocol value for
 which Eth Docker sets "under the hood" when it sees `always`.
 
 Since the Fusaka hard fork in December 2025, local block building may require large upload bandwidth, up to
-200 Mbit/s. Restricting the number of blobs to include when building locally would resolve this, but that
-functionality is not yet present as of February 2026. If your upload bandwidth is constrained,
-`EPBS_BUILD_FACTOR=always` can make sense.
+200 Mbit/s. If your upload bandwidth is constrained, set `MAX_BLOBS` to limit the number of blobs to include when
+building locally. If it is too low for even one blob, use `EPBS_BUILD_FACTOR=always`.
