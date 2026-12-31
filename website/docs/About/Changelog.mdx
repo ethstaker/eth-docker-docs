@@ -16,6 +16,51 @@ instead.
 > On 6/21/2025, Eth Docker's repository name changed. Everything should work as it did.
 > If you do wish to manually update your local reference, run `git remote set-url origin https://github.com/ethstaker/eth-docker.git`
 
+## v26.12.2 2026-12-31
+
+*This is a recommended release for all users, preparing for Ethereum mainnet soft fork on January 7th as well as Glamsterdam hard fork on Jan 26th*
+
+**Manual intervention needed if coming from v26.7.2-dev through v26.9.0-dev**
+
+If you are updating from an Eth Docker version (check with `./ethd version`) of `v26.7.2-dev` up to `v26.9.0-dev`, and you use `grafana.yml` or `grafana-cloud.yml`, you may have a directory that was incorrectly created with `root` ownership. In this case, `./ethd update` would fail with an unsubtle error
+To fix this manually, `cd ~/eth-docker` or into the directory where you have Eth Docker installed, then `sudo rm -rf ./prometheus/node-exporter-text`
+After that you can safely run `./ethd update`
+
+**Deprecations**
+- The legacy `validator-exit` service for Lighthouse, Lodestar, Nimbus, Prysm and Teku is deprecated and support will be removed after Hegotá hardfork. Please switch your tooling to use `./ethd keys sign-exit` and `./ethd keys send-exit` instead
+- Nethermind's legacy Patricia/HalfPath DB is deprecated, support will be removed when Nethermind removes support for it. `./ethd update` will warn you; you can switch to a Flat DB via `./ethd migrate-nethermind`
+- Nethermind's legacy `nm-eth1-data` volume is deprecated, support will be removed when Nethermind removes support for its Patricia/HalfPath DB. `./ethd update` will warn you; you can switch to a supported volume and Flat DB via `./ethd resync-execution`
+- The consensus layer client TCP transport port is deprecated. Make sure to port-forward its UDP QUIC transport port and UDP discovery port. Use `./ethd port-check` to get an overview. Support will be removed when the clients remove it, expected sometime Q1 2027
+- `mev-boost.yml` and `commit-boost-pbs.yml` will be removed from your configuration after Glamsterdam hardfork on mainnet, expected January 2027. You can seek them manually if you still want them post-Glamsterdam. Clients have implemented ePBS support. `./ethd update` will warn you
+
+**Warning**
+- Nethermind `2.3.0` and later will change the on-disk structure of the receipts index. If you are running Nethermind with an `EL_EXTRAS=LogIndex.Enabled true` parameter in `.env`, expect 1-2 hours of reduced performance after updating Nethermind, while it rebuilds the index.
+- Ethrex `v35.0.0` and later will resync on a new DB structure if snap sync is being used. `pre-merge-expiry` will also backfill to the merge block, which takes about 1 TiB of additional space.
+Use `./ethd prune-history` to switch to `rolling-expiry` to keep a minimal node.
+
+**Breaking changes**
+- If using ePBS parameters with Lighthouse, require Lighthouse `v9.0.0` or later
+- Vero requires `v1.5.0` or later
+- ethlambda requires `v3.0.0` or later
+- Obol Charon requires `v2.0.0` or later
+- Traefik requires `v3.8.2` or later
+
+Changes
+- Migrate MEV relays to ePBS relays on mainnet. Aestus and Titan are not migrated, as their URLs are not known. Choose additional relays from https://ethstaker.org/epbs-relay-list
+- Support ePBS with Lighthouse
+- Ethrex `rolling-expiry` syncs a minimal Ethrex node, though it does not expire history after sync
+- Ethrex `pre-merge-expiry` backfills history
+- Add some mainnet ePBS builder/relay URLs
+- Support ethlambda's validator client
+- Add Zeus relay to Hoodi testnet
+- Remove a work around for Nimbus Hoodi sync
+- Replace a deprecated Grandine parameter
+- Remove special-casing for Vero version, assume `v1.5.0` or later
+- Support Obol Charon `v2.0.0` vc-config files
+
+Bug fixes
+- `./ethd config` no longer configures two VCs for Obol Charon
+
 ## v26.12.0 2026-12-15
 
 *This is a recommended release for users on Hoodi testnet, and optional otherwise*
